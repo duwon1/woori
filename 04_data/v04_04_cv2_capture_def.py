@@ -4,6 +4,7 @@ from datetime import datetime
 
 #03번 코드를 함수로 만들기
 def capture_images():
+    result = True
     # 1. 사진을 저장할 폴더 준비
     save_dir = "04_data/captured_images"
     os.makedirs(save_dir, exist_ok=True) #폴더 없으면 생성
@@ -21,9 +22,11 @@ def capture_images():
         print(f"사진이 저장됐습니다: {file_path}")
     else:
         print("카메라를 찾을 수 없어요")
+        result = False
 
     # 4. 카메라 종료
     cap.release()
+    return result
 
 if capture_images():
     print("캡쳐 성공")

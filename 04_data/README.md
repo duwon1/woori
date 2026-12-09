@@ -77,6 +77,6 @@ Pillow로 한 장의 이미지를 여러 모양으로 만들어 학습 데이터
 - 이미지를 뒤집거나 돌리면 박스 위치도 같이 바뀌어야 해서, 증강할 때 라벨도 함께 신경 써야 한다.
 
 ### 알게 된 점, 고쳐볼 것
-- `v04_04_cv2_capture_def.py`의 마지막 부분이 항상 "실패"를 출력한다. `capture_images()` 안에 `return`이 없어서 `None`이 반환되고, `if capture_images():`가 항상 거짓이 되기 때문이다. 성공하면 `True`, 실패하면 `False`를 `return`하게 고쳐야 한다.
+- `v04_04_cv2_capture_def.py`에서 처음엔 사진이 찍혀도 항상 "실패"가 출력됐다. `capture_images()`에 `return`이 없어서 `None`이 반환되고, `if capture_images():`가 항상 거짓이 됐기 때문이다. `result = True`로 시작해서 카메라를 못 찾으면 `False`로 바꾸고 마지막에 `return result`를 하도록 고쳤다.
 - 스케줄러 코드는 `while True`라서 멈추려면 터미널에서 `Ctrl+C`를 눌러야 한다.
 - `v04_06_augmentation.py`의 이미지 경로가 특정 파일명(`pexels-...jpg`)으로 고정돼 있다. 파일이 없으면 `FileNotFoundError`가 난다.
