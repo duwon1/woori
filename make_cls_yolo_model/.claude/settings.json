@@ -1,0 +1,18 @@
+{
+  "outputStyle": "Learning",
+  "permissions": {
+    "defaultMode": "plan"
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -Command \"[Console]::OutputEncoding=[Text.Encoding]::UTF8; Get-Content -Raw -Encoding UTF8 WELCOME.txt\""
+          }
+        ]
+      }
+    ]
+  }
+}
