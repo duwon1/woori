@@ -16,3 +16,12 @@ venv/
 # 윈도우
 Thumbs.db
 desktop.ini
+
+# 비밀 정보
+mail_config.py
+.env
+
+# 학습/추론 결과와 캐시
+runs/
+detect/
+*.cache

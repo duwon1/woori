@@ -40,7 +40,7 @@ def job(days, start, end):
 
 #월 = 0, 일 = 6
 schedule.every(1).minutes.do(job, [0, 2, 4], "09:30", "18:15") # A사: 월수금
-schedule.every(1).minutes.do(job, [1, 3], "13:00", "17:45") # B사: 화목
+schedule.every(1).minutes.do(job, [1, 3], "13:00", "17:45")    # B사: 화목
 
 print("스케줄러를 시작합니다.")
 
