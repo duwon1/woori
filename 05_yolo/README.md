@@ -4,6 +4,59 @@ Ultralytics YOLO11으로 이미지 분류, 객체 탐지, 포즈, 세그멘테�
 
 ---
 
+## 2026-12-14 (월)
+
+### 오늘 한 것
+사진 한 장에서 넘어가 **영상과 실시간 CCTV**를 다뤘다.
+
+| 파일 | 내용 |
+|---|---|
+| `01_basic/v05b_07_save.py` | `save=True`로 결과 저장 |
+| `01_basic/v05b_08_param.py` | `conf`, `max_det` 파라미터 |
+| `01_basic/v05b_09_class.py` | `classes`로 원하는 객체만, `iou` |
+| `01_basic/v05b_10_stream.py` | CCTV 스트림 추론 |
+| `01_basic/v05b_11_puttext.py` | 사람, 자동차 수를 화면에 쓰기 |
+| `02_advance/v05a_01_track.py` | 객체 추적 (ID 붙이기) |
+| `02_advance/v05a_02_heatmap.py` | 히트맵 |
+| `02_advance/v05a_03_alaram.py` | 자동차 2대 이상이면 메일 알람 |
+| `02_advance/v05a_04_blur.py` | 얼굴 블러 |
+| `02_advance/v05a_05_distance.py` | 클릭한 두 사람 사이 거리 |
+| `02_advance/v05a_06_distance_status.py` | 거리에 따라 DANGER / WARNING / SAFE |
+
+### 영상 읽기 흐름
+```python
+cap = cv2.VideoCapture(주소)      # 0이면 웹캠, 파일 경로, m3u8 주소도 된다
+while cap.isOpened():
+    success, frame = cap.read()   # 한 장씩 꺼내기
+    if not success:
+        break
+    results = model(frame)
+    cv2.imshow("YOLO", results[0].plot())
+    if cv2.waitKey(1) & 0xFF == ord("q"):
+        break
+cap.release()
+cv2.destroyAllWindows()
+```
+
+### 자주 쓴 것
+- `conf`: 이 확신도보다 낮으면 버린다.
+- `max_det`: 최대 탐지 개수.
+- `classes=[0, 2]`: 원하는 클래스만 (0 사람, 2 자동차, 5 버스).
+- `model.track(frame, persist=True)`: 같은 객체에 같은 ID를 붙인다.
+- `cv2.putText`: 색은 BGR 순서, 한글은 깨진다.
+- `cv2.WINDOW_NORMAL`: 창 크기를 조절할 수 있다. 세로 영상은 창도 세로로 잡아야 안 찌그러진다.
+
+### 메모
+- CCTV 주소는 브라우저 `F12` → Network → `m3u8` 검색으로 찾는다. 토큰이 붙은 주소는 시간이 지나면 만료된다.
+- 메일 알람은 Gmail **앱 비밀번호**가 필요하다. `mail_config.py`에 따로 두고 저장소에는 올리지 않는다.
+- 거리 값은 화면 픽셀 기준이라 실제 미터가 아니다.
+- 블러는 탐지가 안 된 프레임에서는 얼굴이 그대로 보인다.
+
+### 분류 미션
+갤럭시 vs 아이폰 분류 모델을 만들었다. test 정확도 94.2%. 자세한 내용은 [제출 폴더](01_basic/make_cls_yolo_model/submission) 참고.
+
+---
+
 ## 2026-12-09 (수)
 
 ### 오늘 한 것
