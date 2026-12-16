@@ -25,3 +25,15 @@ mail_config.py
 runs/
 detect/
 *.cache
+api_config.py
+
+# 실습 중 생기는 파일
+demo_data/
+sahi_output/
+*_openvino_model/
+clip_b32_datacomp.ts
+03_python/memo.txt
+
+# 설치 파일, 임시 이미지
+*.exe
+05_yolo/02_advance/images.jpg

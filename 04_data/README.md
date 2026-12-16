@@ -80,3 +80,15 @@ Pillow로 한 장의 이미지를 여러 모양으로 만들어 학습 데이터
 - `v04_04_cv2_capture_def.py`에서 처음엔 사진이 찍혀도 항상 "실패"가 출력됐다. `capture_images()`에 `return`이 없어서 `None`이 반환되고, `if capture_images():`가 항상 거짓이 됐기 때문이다. `result = True`로 시작해서 카메라를 못 찾으면 `False`로 바꾸고 마지막에 `return result`를 하도록 고쳤다.
 - 스케줄러 코드는 `while True`라서 멈추려면 터미널에서 `Ctrl+C`를 눌러야 한다.
 - `v04_06_augmentation.py`의 이미지 경로가 특정 파일명(`pexels-...jpg`)으로 고정돼 있다. 파일이 없으면 `FileNotFoundError`가 난다.
+
+---
+
+## 보충: 데이터 수집처와 라벨링
+
+### 공개 데이터
+AIhub, CrowdHuman, 서울 열린데이터광장, 공공데이터포털, Kaggle, Hugging Face, Roboflow Universe, COCO, Open Images, ImageNet, Pexels, EarthCam
+
+### 라벨링
+- 도구: LabelImg(개발 종료), Roboflow(웹), Label Studio(로컬/웹)
+- `v04_07_labeling.py`: YOLO-World로 자동 라벨링하고 `classes.txt` 만들기
+- 학습할 때는 `classes.txt` 대신 `data.yaml`의 `names`를 쓴다.

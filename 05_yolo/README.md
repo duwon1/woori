@@ -4,6 +4,27 @@ Ultralytics YOLO11으로 이미지 분류, 객체 탐지, 포즈, 세그멘테�
 
 ---
 
+## 2026-12-15 (화)
+
+`02_advance/`에 심화 예제 `07`~`19`를 추가했다. (수업 자료 보고 보충)
+
+| 파일 | 내용 |
+|---|---|
+| `v05a_07_region.py` | 영역 안 객체 세기 |
+| `v05a_08_mouse_region.py` | 클릭해서 영역 좌표 뽑기 |
+| `v05a_09_inout.py` | 선을 기준으로 IN / OUT 세기 |
+| `v05a_10~12_sahi_*.py` | SAHI: 사진을 잘라서 작은 물체 찾기 |
+| `v05a_13_speed.py` | 차량 속도 추정 |
+| `v05a_14_sam.py`, `v05a_15_fastsam.py` | SAM, FastSAM 세그멘테이션 |
+| `v05a_16_openvino.py`, `v05a_17_fps.py` | OpenVINO 변환, FPS 비교 |
+| `v05a_18_search.py` | 이미지 검색 웹앱 |
+| `v05a_19_streamlit.py` | Streamlit 웹 화면 (`streamlit run`으로 실행) |
+
+- SAHI 시험: 통째로 보면 10개, 200x200으로 잘라서 보면 28개를 찾았다.
+- 속도 추정의 `meter_per_pixel`은 카메라마다 직접 재야 한다.
+
+---
+
 ## 2026-12-14 (월)
 
 ### 오늘 한 것
