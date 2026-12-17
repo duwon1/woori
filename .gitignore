@@ -37,3 +37,6 @@ clip_b32_datacomp.ts
 # 설치 파일, 임시 이미지
 *.exe
 05_yolo/02_advance/images.jpg
+
+# Gradio 가 만드는 파일
+.gradio/

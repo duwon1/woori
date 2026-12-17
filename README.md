@@ -18,14 +18,20 @@
 | [09_transformers](09_transformers) | 문장 유사도, 감정 분석, 생성, 요약 |
 | [10_ocr](10_ocr) | Tesseract 로 이미지 속 글자 읽기 |
 | [11_streamlit](11_streamlit) | YOLO 탐지 웹 화면 |
+| [12_gradio](12_gradio) | 인사, 번역, YOLO 탐지 웹앱 |
 
 ## 환경
 - Python 3.11
-- conda 환경 `py311` (01~06, 11): `ultralytics`, `opencv-python`, `schedule`, `pillow`, `matplotlib`, `pandas`, `streamlit`
+- conda 환경 `py311` (01~06, 11, 12): `ultralytics`, `opencv-python`, `schedule`, `pillow`, `matplotlib`, `pandas`, `streamlit`, `gradio`, `deep-translator`
 - conda 환경 `llm` (07~10): `groq`, `huggingface_hub`, `transformers`, `sentence-transformers`, `pytesseract`, `python-dotenv`
 - API 키는 `.env` 나 `api_config.py` 에 두고 저장소에 올리지 않는다.
 
 ## 수업 기록
+
+### 2026-12-17
+- Gradio: `gr.Interface` 로 인사, 번역, YOLO 탐지 웹앱 만들기
+- `gr.Blocks` 로 세 앱을 탭으로 합치고 `share=True` 로 공개 주소 만들기
+- 파이썬 문자열 포매팅: f-string, `+`, `format()`, `%`
 
 ### 2026-12-16
 - 허깅페이스: `InferenceClient` 로 DeepSeek 대화, FLUX.1-dev 이미지 생성
