@@ -19,6 +19,7 @@
 | [10_ocr](10_ocr) | Tesseract 로 이미지 속 글자 읽기 |
 | [11_streamlit](11_streamlit) | YOLO 탐지 웹 화면 |
 | [12_gradio](12_gradio) | 인사, 번역, YOLO 탐지 웹앱 |
+| [14_claude](14_claude) | Claude Code 전역 지침 (`global_CLAUDE.md`) |
 
 ## 환경
 - Python 3.11
@@ -27,6 +28,14 @@
 - API 키는 `.env` 나 `api_config.py` 에 두고 저장소에 올리지 않는다.
 
 ## 수업 기록
+
+### 2026-12-18
+- Claude Code 지침: 전역 지침은 [`14_claude/global_CLAUDE.md`](14_claude/global_CLAUDE.md) (`~/.claude/CLAUDE.md` 사본), 지역 지침은 루트 [`CLAUDE.md`](CLAUDE.md)
+- 과제 저장소
+  - skill: [duwon1/break-app](https://github.com/duwon1/break-app)
+  - hook: [duwon1/commit-gate](https://github.com/duwon1/commit-gate)
+  - agent: [duwon1/diff-deslop](https://github.com/duwon1/diff-deslop)
+  - plugin (MCP): [duwon1/dep-radar](https://github.com/duwon1/dep-radar)
 
 ### 2026-12-17
 - Gradio: `gr.Interface` 로 인사, 번역, YOLO 탐지 웹앱 만들기
